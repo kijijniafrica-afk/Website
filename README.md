@@ -16,7 +16,7 @@ Every change merged into `main` goes live automatically.
 
 The contact form sends straight from the site. `api/contact.mjs` passes the message to [Resend](https://resend.com), which emails it to info@kijijini.africa. Pressing Reply on that email answers the visitor. The site keeps no copy.
 
-It needs one environment variable in Vercel, `RESEND_API_KEY`. Never put the key in this repository. Until kijijini.africa is verified in Resend, the Resend account must belong to info@kijijini.africa, because Resend's shared sender address only delivers to the account owner.
+It needs one environment variable in Vercel, `RESEND_API_KEY`. Never put the key in this repository. Messages come from website@kijijini.africa, which works only while kijijini.africa is verified in Resend, so keep Resend's DNS records (`resend._domainkey`, `send` and `rsend`).
 
 Links to our email address ask the visitor how to write: Gmail, Outlook, their email app, or copying the address. The site does not take payments.
 

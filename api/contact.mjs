@@ -3,9 +3,8 @@
 import { createHash } from 'node:crypto';
 
 const TO = 'info@kijijini.africa';
-// Resend's shared address only delivers to the email that owns the Resend account, so that account must be TO.
-// Once kijijini.africa is verified in Resend, change this to 'Kijijini website <website@kijijini.africa>'.
-const FROM = 'Kijijini website <onboarding@resend.dev>';
+// Resend only sends from this address while kijijini.africa is verified in the Resend account.
+const FROM = 'Kijijini website <website@kijijini.africa>';
 const LIMITS = { name: 100, email: 200, topic: 100, message: 5000 };
 
 const reply = (status, error) => Response.json(error ? { error } : { ok: true }, { status });
