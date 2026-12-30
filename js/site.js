@@ -4,8 +4,8 @@
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
-  // Asks how the visitor wants to send their message, because many browsers have no email app set up
-  // and do nothing on a plain email link. Nothing is sent from the site itself.
+  // Email links ask how the visitor wants to write, because many browsers have no email app set up
+  // and do nothing on a plain email link. The contact form does not use this: it sends from the site.
   var mailBox;
   function openEmail(subject, lines) {
     var body = lines.join('\r\n'), enc = encodeURIComponent;
@@ -69,9 +69,15 @@
   // Hero: changes slide every 6 seconds, forever. A dot jumps to a slide and restarts the count.
   var slides = $$('.slide'), dots = $$('.dots button');
   if (slides.length) {
+    // Ask for a slide's photo only when it is about to be needed, so it does not slow down the rest of the page.
+    var loadPhoto = function (i) { slides[i % slides.length].classList.add('has-photo'); };
+    var pageLoaded = document.readyState === 'complete';
+    if (!pageLoaded) window.addEventListener('load', function () { pageLoaded = true; loadPhoto(current + 1); });
     var current = 0, timer;
     var show = function (i) {
       current = i;
+      loadPhoto(i);
+      if (pageLoaded) loadPhoto(i + 1);
       slides.forEach(function (s, n) { s.classList.toggle('is-on', n === i); });
       dots.forEach(function (d, n) { n === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'); });
       clearTimeout(timer);
@@ -109,15 +115,45 @@
     });
   });
 
-  // Contact form
+  // Contact form: /api/contact emails the message. The button shrinks to a spinner, then turns green with a tick.
   var contact = $('#contact-form');
-  if (contact) contact.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var f = contact.elements;
-    openEmail('Website enquiry: ' + f.topic.value, [
-      f.message.value, '', 'Name: ' + f.name.value, 'Reach me on: ' + f.reach.value, 'Interested in: ' + f.topic.value
-    ]);
-  });
+  if (contact) {
+    var send = $('.send', contact), sendText = $('.send-text', contact), note = $('.send-note', contact);
+    var setSend = function (state, label) { send.dataset.state = state; sendText.textContent = label; };
+    var say = function (cls, title, text) {
+      var box = document.createElement('p'), b = document.createElement('b');
+      box.className = cls;
+      b.textContent = title;
+      box.append(b, text);
+      note.replaceChildren(box);
+    };
+    contact.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (send.dataset.state === 'sending' || send.dataset.state === 'sent') return;
+      var data = Object.fromEntries(new FormData(contact));
+      note.replaceChildren();
+      setSend('sending', 'Sending');
+      // Keep the spinner up long enough to be seen, even when sending is instant.
+      var pause = new Promise(function (done) { setTimeout(done, 900); });
+      var request = fetch('/api/contact', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
+      }).then(function (res) { return res.ok; }, function () { return false; });
+      Promise.all([request, pause]).then(function (result) {
+        if (result[0]) {
+          contact.reset();
+          setSend('sent', 'Message sent');
+          say('is-sent', 'Your message has been sent.', 'Thank you, ' + data.name.trim() + '. We will reply to ' + data.email.trim() + '.');
+        } else {
+          setSend('', 'Try again');
+          say('is-failed', 'Your message was not sent.', 'What you wrote is still here. Try again, or email us at ' + EMAIL + '.');
+        }
+      });
+    });
+    // Starting another message brings the normal button back.
+    contact.addEventListener('input', function () {
+      if (send.dataset.state === 'sent') { setSend('', 'Send message'); note.replaceChildren(); }
+    });
+  }
 
   // Fund page
   var pledge = $('#pledge-form');
@@ -165,9 +201,12 @@
     };
     var photo = function (album, ph) {
       var img = make('img');
-      img.src = '/images/gallery/' + album.folder + '/' + ph[0];
+      var folder = '/images/gallery/' + album.folder + '/';
       img.alt = ph[1];
       img.loading = 'lazy';
+      // Small copies come from tools/shrink-gallery.py. Without one, show the full photo.
+      img.onerror = function () { img.onerror = null; img.src = folder + ph[0]; };
+      img.src = folder + 'small/' + ph[0].replace(/\.\w+$/, '.avif');
       return img;
     };
     var meta = function (a) { return [a.date, a.place, a.photos.length + ' photos'].filter(Boolean).join(' · '); };

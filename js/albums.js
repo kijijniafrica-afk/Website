@@ -9,7 +9,7 @@ window.ALBUMS = [
     title: 'Our first meetup',
     date: '',
     place: '',
-    text: 'Tree planting, a shared table and a first conversation about what village tourism could look like here.',
+    text: 'We planted trees, ate together and talked about what village tourism could look like here.',
     photos: [
       ['01-group.webp', 'Group photo of everyone at the first meetup, holding seedlings'],
       ['02-planting.webp', 'Participants planting a seedling together'],
