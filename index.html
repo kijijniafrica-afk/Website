@@ -367,13 +367,14 @@
       </div>
       <p>To hear how the pilot is going, <a style="color:var(--peach)" href="mailto:info@kijijini.africa?subject=Please%20send%20me%20pilot%20updates">ask for updates by email</a>.</p>
     </div>
-    <form id="contact-form" class="contact-form" action="mailto:info@kijijini.africa" method="post" enctype="text/plain">
-      <label class="field">Your name<input name="name" type="text" autocomplete="name" required></label>
-      <label class="field">Email or phone number<input name="reach" type="text" required></label>
+    <form id="contact-form" class="contact-form" method="post">
+      <label class="field">Your name<input name="name" type="text" autocomplete="name" maxlength="100" required></label>
+      <label class="field">Your email address<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
       <label class="field">I’m interested in<select name="topic"><option>Partnering with Kijijini Africa</option><option>Hosting a training at my farm stay</option><option>Grant support for my farm</option><option>Free hospitality training</option></select></label>
-      <label class="field">Message<textarea name="message" rows="3" required></textarea></label>
-      <button class="btn btn-green" type="submit">Send message</button>
-      <p class="fine">Next, choose how to send it: Gmail, Outlook, your email app, or copy the message.</p>
+      <label class="field">Message<textarea name="message" rows="3" maxlength="5000" required></textarea></label>
+      <div class="trap" aria-hidden="true"><label>Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn btn-green send" type="submit"><span class="send-text">Send message</span><span class="send-spin" aria-hidden="true"></span><svg class="send-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg></button>
+      <div class="send-note" role="status"></div>
     </form>
   </div>
 </section>
