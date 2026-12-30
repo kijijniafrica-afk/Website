@@ -208,6 +208,16 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .field textarea { resize: vertical; }
 .fine { font-size: 14px; line-height: 1.5; color: var(--muted); }
 
+/* "How would you like to send it?" box */
+.mail-box { width: min(440px, calc(100% - 32px)); margin: auto; padding: 28px; border: 0; border-radius: 24px; background: #fff; color: var(--ink); line-height: 1.5; }
+.mail-box[open] { display: flex; flex-direction: column; gap: 12px; }
+.mail-box::backdrop { background: rgba(8,36,22,.7); }
+.mail-box h2 { font-family: var(--serif); font-weight: 500; font-size: 26px; line-height: 1.2; }
+.mail-box button { background: none; }
+.mail-box p:empty { display: none; }
+.mail-copy { width: 100%; padding: 12px; border: 1px solid #8f866f; border-radius: 12px; font-size: 14px; }
+.mail-close { align-self: center; min-height: 44px; padding: 8px 20px; border: 0; background: none; text-decoration: underline; cursor: pointer; }
+
 .site-foot { background: var(--green-900); color: #b9c9be; font-size: 14px; }
 .site-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; padding-block: 40px; }
 .site-foot a { color: #d6e3da; }

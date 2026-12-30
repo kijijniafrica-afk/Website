@@ -4,10 +4,55 @@
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
-  // Opens the visitor's own email app with the message filled in. Nothing is sent from the site itself.
+  // Asks how the visitor wants to send their message, because many browsers have no email app set up
+  // and do nothing on a plain email link. Nothing is sent from the site itself.
+  var mailBox;
   function openEmail(subject, lines) {
-    location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\r\n'));
+    var body = lines.join('\r\n'), enc = encodeURIComponent;
+    if (!mailBox) {
+      mailBox = document.createElement('dialog');
+      mailBox.className = 'mail-box';
+      mailBox.setAttribute('aria-labelledby', 'mail-title');
+      mailBox.innerHTML = '<h2 id="mail-title">How would you like to send it?</h2>' +
+        '<p>This goes to <b>' + EMAIL + '</b>. Pick one, then press Send there.</p>' +
+        '<a class="btn btn-green" data-by="gmail" target="_blank" rel="noopener">Gmail</a>' +
+        '<a class="btn btn-outline" data-by="outlook" target="_blank" rel="noopener">Outlook</a>' +
+        '<a class="btn btn-outline" data-by="app">My email app</a>' +
+        '<button class="btn btn-outline" type="button" data-by="copy"></button>' +
+        '<textarea class="mail-copy" rows="5" readonly hidden aria-label="Your message"></textarea>' +
+        '<p class="fine" role="status"></p>' +
+        '<button class="mail-close" type="button">Close</button>';
+      document.body.appendChild(mailBox);
+      $('.mail-close', mailBox).addEventListener('click', function () { mailBox.close(); });
+      mailBox.addEventListener('click', function (e) { if (e.target === mailBox) mailBox.close(); });
+    }
+    var by = function (name) { return $('[data-by=' + name + ']', mailBox); };
+    var status = $('[role=status]', mailBox), text = $('.mail-copy', mailBox);
+    by('gmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + enc(EMAIL) + '&su=' + enc(subject) + '&body=' + enc(body);
+    by('outlook').href = 'https://outlook.live.com/mail/0/deeplink/compose?to=' + enc(EMAIL) + '&subject=' + enc(subject) + '&body=' + enc(body);
+    by('app').href = 'mailto:' + EMAIL + '?subject=' + enc(subject) + '&body=' + enc(body);
+    by('copy').textContent = body ? 'Copy the message' : 'Copy the address';
+    status.textContent = '';
+    text.hidden = true;
+    text.value = body ? 'To: ' + EMAIL + '\nSubject: ' + subject + '\n\n' + lines.join('\n') : EMAIL;
+    by('copy').onclick = function () {
+      var showText = function () { text.hidden = false; text.select(); status.textContent = 'Copy the text above.'; };
+      if (!navigator.clipboard) return showText();
+      navigator.clipboard.writeText(text.value).then(function () {
+        status.textContent = body ? 'Copied. Paste it into an email to ' + EMAIL + '.' : 'Copied.';
+      }, showText);
+    };
+    mailBox.showModal();
   }
+
+  // Email links on the page get the same choice.
+  $$('a[href^="mailto:"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var subject = new URL(a.href).searchParams.get('subject');
+      openEmail(subject || 'Website enquiry', subject ? ['Hello Kijijini Africa,', '', subject + '.', '', 'My name: '] : []);
+    });
+  });
 
   // Phone menu
   var menuBtn = $('.menu-btn'), links = $('.links');

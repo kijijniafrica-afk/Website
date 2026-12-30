@@ -13,7 +13,7 @@ Every change merged into `main` goes live automatically.
 
 ## How the forms work
 
-The contact form opens the visitor's own email app with a message to info@kijijini.africa filled in. The site does not take payments or store anything.
+The contact form and email links ask the visitor how to send their message to info@kijijini.africa: Gmail, Outlook, their email app, or copying the text. The site does not take payments or store anything.
 
 ## Still to add
 
