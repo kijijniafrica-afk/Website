@@ -38,6 +38,10 @@ The site's address is https://kijijini.africa, and `www.kijijini.africa` redirec
 
 When you add a page, give it its own title and description, add it to `sitemap.xml`, and copy one of the `Link` rules in `vercel.json`. When you add a gallery album, list its photos in `sitemap.xml`.
 
+## Photos
+
+After adding gallery photos, run `python3 tools/shrink-gallery.py` to make the small copies the page shows. Browsers keep images for a week, so when you replace a photo, give the new file a new name.
+
 ## Preview on your computer
 
 Run `npx serve` in this folder.

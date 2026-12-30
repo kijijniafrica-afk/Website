@@ -24,6 +24,7 @@ body { margin: 0; background: var(--page); color: var(--ink); font-family: var(-
 h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 img { display: block; max-width: 100%; }
+.card > img, .photos img, .album img, .about-photo img, .path img { background: var(--leaf); }
 a { color: var(--green-600); }
 a:hover { color: var(--green-800); }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -77,23 +78,40 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .slide { grid-area: 1 / 1; display: flex; align-items: center; min-height: 700px; background-size: cover; background-position: center; visibility: hidden; opacity: 0; transition: opacity .9s ease, visibility 0s .9s; text-shadow: 0 1px 18px rgba(0,0,0,.35); }
 .slide.is-on { visibility: visible; opacity: 1; transition: opacity .9s ease; }
 .slide .btn { text-shadow: none; }
-/* Only the first photo loads with the page. site.js adds .photos-on for the rest, so the page opens faster. */
+/* Each slide first shows a tiny blurred copy of its photo. site.js adds .has-photo just before a slide is due,
+   so the photos download one at a time. AVIF files are about half the size; older browsers get the WebP ones. */
 .slide { --photo: linear-gradient(transparent, transparent); }
-.slide-0 { --photo: url(/images/hero-farm-stay.webp); }
-.photos-on .slide-1 { --photo: url(/images/hero-training.webp); }
-.photos-on .slide-2 { --photo: url(/images/hero-shared-table.webp); }
-.photos-on .slide-3 { --photo: url(/images/hero-farm-path.webp); }
+.slide-0 { --blur: url(data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAADQAwCdASoYAAwAPu1iqU2ppaOiMAgBMB2JaACdIExCYh7MzU5e71gA/hldaeMcuHYzOJcCZ/83Z7txPZO6+MapWtxQtZzP091LULHCxvF2fBwW0gfXnB6KQGGFPs1GCL8FpWOgs6o8Pq3jlTe8XwPiQy+t+WHNMZiP8eL/EyHK4AAA); }
+.slide-1 { --blur: url(data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAAAQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JagCdAB9qD0cj0clgAW15AADb+Q1/WTZbIhzsW63sUB1UGHw9o5xCqI7AfKQvN1Rl0Vd5ygAU9hakveb/UE/ZTX07Q3rL35qS6XIXZQT/RZQbdE6GyApq+753U/8YQeqwyCfbW64Um8rzv7+bTBMWZodVLJvmXvR4kJDUYeC1pvjWipHvGs5tGQsM7q8/EtADIUAA); }
+.slide-2 { --blur: url(data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAACwBACdASoYAA0APu1iqU2ppaOiMAgBMB2JagCdMoRwAdCgyVvTDN8zhLRI1K8AAP2mKqv+3ic4u5VPKDLZVFgUY+sbEk5iAjMY2nQuM2IqFGhOhHOrljtHANspvPuVmK+3fYprR52Aagpdpheo/e9+Mfaq3gnUO9TWo8xsvjQ+8zDD+up0x9+uNOjuA3OInz2/b+ALn7sCa7+/wE/CwTGS/iKyEKVfALEq9F4AAAA=); }
+.slide-3 { --blur: url(data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAABQBQCdASoYABQAPu1ur1IppiQiqAgBMB2JZgC7MoR8eBTuQFSK1SCyVMlAoy04WNCacWAA996FaGUkoI7oP8BGnlY98skA5qs1ckHwmnkt96rOhrTaDkNY9JmA3xcEJ1jpg+3xKVU2CIGimzeyhQtbNK0rwa+X2mHopTD37+tWdJTZnl4yRoFDDlZTUZXhEbOYU3z1HxsSqLn7pinFOVM9Gt+xZuTdsQe8CUylavMiQ5EgFZTrueAA); }
+.slide-0.has-photo { --photo: url(/images/hero-farm-stay.webp); }
+.slide-1.has-photo { --photo: url(/images/hero-training.webp); }
+.slide-2.has-photo { --photo: url(/images/hero-shared-table.webp); }
+.slide-3.has-photo { --photo: url(/images/hero-farm-path.webp); }
 @media (max-width: 640px) {
-  .slide-0 { --photo: url(/images/hero-farm-stay-phone.webp); }
-  .photos-on .slide-1 { --photo: url(/images/hero-training-phone.webp); }
-  .photos-on .slide-2 { --photo: url(/images/hero-shared-table-phone.webp); }
-  .photos-on .slide-3 { --photo: url(/images/hero-farm-path-phone.webp); }
+  .slide-0.has-photo { --photo: url(/images/hero-farm-stay-phone.webp); }
+  .slide-1.has-photo { --photo: url(/images/hero-training-phone.webp); }
+  .slide-2.has-photo { --photo: url(/images/hero-shared-table-phone.webp); }
+  .slide-3.has-photo { --photo: url(/images/hero-farm-path-phone.webp); }
+}
+@supports (background-image: image-set(url("a") type("image/avif"))) {
+  .slide-0.has-photo { --photo: image-set(url("/images/hero-farm-stay.avif") type("image/avif"), url("/images/hero-farm-stay.webp") type("image/webp")); }
+  .slide-1.has-photo { --photo: image-set(url("/images/hero-training.avif") type("image/avif"), url("/images/hero-training.webp") type("image/webp")); }
+  .slide-2.has-photo { --photo: image-set(url("/images/hero-shared-table.avif") type("image/avif"), url("/images/hero-shared-table.webp") type("image/webp")); }
+  .slide-3.has-photo { --photo: image-set(url("/images/hero-farm-path.avif") type("image/avif"), url("/images/hero-farm-path.webp") type("image/webp")); }
+  @media (max-width: 640px) {
+    .slide-0.has-photo { --photo: image-set(url("/images/hero-farm-stay-phone.avif") type("image/avif"), url("/images/hero-farm-stay-phone.webp") type("image/webp")); }
+    .slide-1.has-photo { --photo: image-set(url("/images/hero-training-phone.avif") type("image/avif"), url("/images/hero-training-phone.webp") type("image/webp")); }
+    .slide-2.has-photo { --photo: image-set(url("/images/hero-shared-table-phone.avif") type("image/avif"), url("/images/hero-shared-table-phone.webp") type("image/webp")); }
+    .slide-3.has-photo { --photo: image-set(url("/images/hero-farm-path-phone.avif") type("image/avif"), url("/images/hero-farm-path-phone.webp") type("image/webp")); }
+  }
 }
 .slide { background-image:
   linear-gradient(90deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,.18) 50%, rgba(0,0,0,0) 75%),
   linear-gradient(0deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 30%),
   linear-gradient(rgba(0,0,0,.38), rgba(0,0,0,.38)),
-  var(--photo); }
+  var(--photo), var(--blur); }
 .slide-in { display: flex; flex-direction: column; gap: 26px; padding-block: 120px 150px; }
 .slide .title { font-weight: 800; font-size: clamp(40px, 6vw, 76px); line-height: 1.04; letter-spacing: -.01em; max-width: 800px; text-wrap: balance; }
 .slide .lede { max-width: 600px; font-size: 22px; line-height: 1.55; font-weight: 400; color: #e8efe9; }

@@ -69,12 +69,15 @@
   // Hero: changes slide every 6 seconds, forever. A dot jumps to a slide and restarts the count.
   var slides = $$('.slide'), dots = $$('.dots button');
   if (slides.length) {
-    // The other slides' photos wait until the page itself has loaded.
-    var loadPhotos = function () { document.documentElement.classList.add('photos-on'); };
-    document.readyState === 'complete' ? loadPhotos() : window.addEventListener('load', loadPhotos);
+    // Ask for a slide's photo only when it is about to be needed, so it does not slow down the rest of the page.
+    var loadPhoto = function (i) { slides[i % slides.length].classList.add('has-photo'); };
+    var pageLoaded = document.readyState === 'complete';
+    if (!pageLoaded) window.addEventListener('load', function () { pageLoaded = true; loadPhoto(current + 1); });
     var current = 0, timer;
     var show = function (i) {
       current = i;
+      loadPhoto(i);
+      if (pageLoaded) loadPhoto(i + 1);
       slides.forEach(function (s, n) { s.classList.toggle('is-on', n === i); });
       dots.forEach(function (d, n) { n === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'); });
       clearTimeout(timer);
@@ -168,9 +171,12 @@
     };
     var photo = function (album, ph) {
       var img = make('img');
-      img.src = '/images/gallery/' + album.folder + '/' + ph[0];
+      var folder = '/images/gallery/' + album.folder + '/';
       img.alt = ph[1];
       img.loading = 'lazy';
+      // Small copies come from tools/shrink-gallery.py. Without one, show the full photo.
+      img.onerror = function () { img.onerror = null; img.src = folder + ph[0]; };
+      img.src = folder + 'small/' + ph[0].replace(/\.\w+$/, '.avif');
       return img;
     };
     var meta = function (a) { return [a.date, a.place, a.photos.length + ' photos'].filter(Boolean).join(' · '); };
