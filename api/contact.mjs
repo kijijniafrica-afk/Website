@@ -3,8 +3,9 @@
 import { createHash } from 'node:crypto';
 
 const TO = 'info@kijijini.africa';
-// Resend only sends from this address while kijijini.africa is verified in the Resend account.
-const FROM = 'Kijijini website <website@kijijini.africa>';
+// Must be a real mailbox: "Reply to all" in webmail also writes back to this address.
+// Resend only sends from it while kijijini.africa is verified in the Resend account.
+const FROM = `Kijijini website <${TO}>`;
 const LIMITS = { name: 100, email: 200, topic: 100, message: 5000 };
 
 const reply = (status, error) => Response.json(error ? { error } : { ok: true }, { status });
