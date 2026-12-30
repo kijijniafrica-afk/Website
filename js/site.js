@@ -69,6 +69,9 @@
   // Hero: changes slide every 6 seconds, forever. A dot jumps to a slide and restarts the count.
   var slides = $$('.slide'), dots = $$('.dots button');
   if (slides.length) {
+    // The other slides' photos wait until the page itself has loaded.
+    var loadPhotos = function () { document.documentElement.classList.add('photos-on'); };
+    document.readyState === 'complete' ? loadPhotos() : window.addEventListener('load', loadPhotos);
     var current = 0, timer;
     var show = function (i) {
       current = i;

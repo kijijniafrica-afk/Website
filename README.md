@@ -5,6 +5,7 @@ A plain HTML, CSS and JavaScript site. There is nothing to install or build: Ver
 | To change | Edit |
 | --- | --- |
 | Homepage | `index.html` |
+| Programme pages | `hospitality-training.html`, `grants-for-farmers.html`, `agrotourism.html` |
 | Gallery albums | `js/albums.js`, with photos in `images/gallery/<album>/` |
 | Colours, fonts, layout | `css/site.css` |
 | Slides timer, tabs, forms | `js/site.js` |
@@ -33,7 +34,19 @@ To bring donations back:
 
 ## Search engines
 
-`vercel.json` keeps search engines away from the temporary `vercel.app` address. The rule stops applying by itself once the site is on kijijini.africa.
+`vercel.json` keeps search engines away from the temporary `vercel.app` address, so **the site cannot appear on Google until it is on kijijini.africa**. Once the domain points here, these start working by themselves:
+
+- the "do not index" rule stops applying, and each page names its kijijini.africa address as the official one
+- `/about` and `/contact` from the old site lead to the matching sections
+- `robots.txt` and `sitemap.xml` already use kijijini.africa addresses
+
+On the day of the switch:
+
+1. In Vercel, make `kijijini.africa` the main domain and set `www.kijijini.africa` to redirect to it.
+2. Change the `og:image` address in every page from `kijijini-africa.vercel.app` to `kijijini.africa`.
+3. Add the domain in Google Search Console and submit `https://kijijini.africa/sitemap.xml`.
+
+When you add a page, give it its own title and description, add it to `sitemap.xml`, and copy one of the `Link` rules in `vercel.json`. When you add a gallery album, list its photos in `sitemap.xml`.
 
 ## Preview on your computer
 
