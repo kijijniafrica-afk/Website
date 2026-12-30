@@ -1,6 +1,6 @@
 # Kijijini Africa website
 
-A plain HTML, CSS and JavaScript site. There is nothing to install or build: Vercel serves these files as they are.
+A plain HTML, CSS and JavaScript site with one small server function for the contact form. There is nothing to install or build.
 
 | To change | Edit |
 | --- | --- |
@@ -14,7 +14,11 @@ Every change merged into `main` goes live automatically.
 
 ## How the forms work
 
-The contact form and email links ask the visitor how to send their message to info@kijijini.africa: Gmail, Outlook, their email app, or copying the text. The site does not take payments or store anything.
+The contact form sends straight from the site. `api/contact.mjs` passes the message to [Resend](https://resend.com), which emails it to info@kijijini.africa. Pressing Reply on that email answers the visitor. The site keeps no copy.
+
+It needs one environment variable in Vercel, `RESEND_API_KEY`. Never put the key in this repository. Until kijijini.africa is verified in Resend, the Resend account must belong to info@kijijini.africa, because Resend's shared sender address only delivers to the account owner.
+
+Links to our email address ask the visitor how to write: Gmail, Outlook, their email app, or copying the address. The site does not take payments.
 
 ## Still to add
 
