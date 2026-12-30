@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery | Kijijini Africa</title>
+<meta name="description" content="Photos from Kijijini Africa meetups, trainings and farm visits.">
+<meta property="og:title" content="Gallery | Kijijini Africa">
+<meta property="og:description" content="Photos from Kijijini Africa meetups, trainings and farm visits.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kijijini-africa.vercel.app/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&display=swap">
+<link rel="stylesheet" href="/css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="/">
+      <img src="/images/logo.png" alt="" width="60" height="38">
+      <span><b>Kijijini</b><small>Africa</small></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+    <div class="links" id="links">
+      <a href="/#about">About</a>
+      <a href="/#programmes">Programmes</a>
+      <a href="/#mission">Mission</a>
+      <a href="/#pilot">Our pilot</a>
+      <a href="/#partner">Partner with us</a>
+      <a href="/gallery" aria-current="page">Gallery</a>
+      <a class="btn btn-orange" href="/fund">Donate</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<section class="wrap page-head head">
+  <div class="head-text">
+    <p class="kicker">Gallery</p>
+    <h1 class="h1">Our work, as it happens.</h1>
+  </div>
+  <p class="head-note">Photos from our meetups, trainings and farm visits. We add a new album after every activity.</p>
+</section>
+
+<!-- Albums are listed in js/albums.js -->
+<section id="albums" class="wrap albums" aria-label="Albums">
+  <div class="album-next"><b>Next activity</b><span>Photos from our next activity will appear here.</span></div>
+</section>
+
+<section class="wrap">
+  <div class="album-view">
+    <div class="head">
+      <div class="head-text"><h2 class="h2" id="album-title"></h2><p id="album-text"></p></div>
+      <span class="fine" id="album-meta"></span>
+    </div>
+    <div class="photos" id="photos"></div>
+    <noscript>Please turn on JavaScript to see the photos.</noscript>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <p>© 2026 Kijijini Africa, based in Kenya</p>
+      <div class="foot-links">
+        <a href="/fund">For funders</a>
+        <a href="/#paths" data-tab="tab-farmstay">For farm stays</a>
+        <a href="/#paths" data-tab="tab-farmer">For farmers</a>
+        <a href="/#paths" data-tab="tab-resident">For residents</a>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="/#about">About</a>
+      <a href="/#pilot">Our pilot</a>
+      <a href="/#partner">Partner with us</a>
+      <a href="/gallery">Gallery</a>
+      <a href="https://instagram.com/kijijiniafrica">Instagram</a>
+      <a href="mailto:info@kijijini.africa">info@kijijini.africa</a>
+    </div>
+  </div>
+</footer>
+<script src="/js/albums.js"></script>
+<script src="/js/site.js"></script>
+</body>
+</html>
