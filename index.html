@@ -3,26 +3,98 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kijijini Africa: village tourism in Kenya, led by the people who live there</title>
-<meta name="description" content="Free hospitality training for farm stays and their neighbouring villages in Kenya, and grant support for farmers who want to welcome visitors.">
-<meta property="og:title" content="Kijijini Africa: village tourism in Kenya, led by the people who live there">
-<meta property="og:description" content="Free hospitality training for farm stays and their neighbouring villages in Kenya, and grant support for farmers who want to welcome visitors.">
+<title>Kijijini Africa: village tourism and farm-stay training in Kenya</title>
+<meta name="description" content="Kijijini Africa gives free hospitality training to farm stays and their neighbouring villages in Kenya, and helps farmers apply for agrotourism grants.">
+<meta property="og:title" content="Kijijini Africa: village tourism and farm-stay training in Kenya">
+<meta property="og:description" content="Kijijini Africa gives free hospitality training to farm stays and their neighbouring villages in Kenya, and helps farmers apply for agrotourism grants.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://kijijini-africa.vercel.app/images/share.jpg">
+<meta property="og:site_name" content="Kijijini Africa">
+<meta property="og:image" content="https://kijijini.africa/images/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/images/favicon.png">
+<link rel="preload" as="image" type="image/avif" href="/images/hero-farm-stay.avif" media="(min-width: 641px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" href="/images/hero-farm-stay-phone.avif" media="(max-width: 640px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap">
 <link rel="stylesheet" href="/css/site.css">
 <script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://kijijini.africa/#website",
+   "url": "https://kijijini.africa/",
+   "name": "Kijijini Africa",
+   "alternateName": [
+    "Kijijini",
+    "Kijijini Africa Foundation"
+   ],
+   "publisher": {
+    "@id": "https://kijijini.africa/#organization"
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "NGO",
+   "@id": "https://kijijini.africa/#organization",
+   "name": "Kijijini Africa",
+   "alternateName": "Kijijini Africa Foundation",
+   "url": "https://kijijini.africa/",
+   "logo": "https://kijijini.africa/images/logo.png",
+   "image": "https://kijijini.africa/images/share.jpg",
+   "description": "Community-based organisation in Kenya that gives free hospitality training to farm stays and neighbouring villages, and helps farmers plan visitor experiences and apply for grants.",
+   "email": "info@kijijini.africa",
+   "identifier": {
+    "@type": "PropertyValue",
+    "name": "Directorate of Social Development registration number",
+    "value": "DSD/31/164/02/279138"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "KE"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "Kenya"
+   },
+   "founder": [
+    {
+     "@type": "Person",
+     "name": "Muiruri Karanja",
+     "jobTitle": "Founder & Executive Director"
+    },
+    {
+     "@type": "Person",
+     "name": "Cyprian Kaku",
+     "jobTitle": "Co-Founder & Community Partnerships Lead"
+    }
+   ],
+   "knowsAbout": [
+    "Village tourism",
+    "Agrotourism",
+    "Ecotourism",
+    "Hospitality training",
+    "Farm stays"
+   ],
+   "sameAs": [
+    "https://instagram.com/kijijiniafrica",
+    "https://x.com/kijijiniafrica",
+    "https://www.tiktok.com/@kijijiniafrica"
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <nav class="wrap" aria-label="Main">
     <a class="brand" href="#top">
-      <img src="/images/logo.png" alt="" width="60" height="38">
+      <img src="/images/logo-small.webp" alt="" width="60" height="38">
       <span><b>Kijijini</b><small>Africa</small></span>
     </a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="links">Menu</button>
@@ -41,7 +113,7 @@
 <main id="main">
 <!-- Hero slides -->
 <section class="hero" aria-roledescription="carousel" aria-label="What Kijijini Africa does">
-  <div class="slide slide-0 is-on" role="group" aria-roledescription="slide" aria-label="Slide 1 of 4">
+  <div class="slide slide-0 has-photo is-on" role="group" aria-roledescription="slide" aria-label="Slide 1 of 4">
     <div class="wrap slide-in">
       <h1 class="title">Village tourism in Kenya, led by the people who live there.</h1>
       <p class="lede">We run free hospitality training for farm stays and their neighbours, and help farmers apply for grants so they can host paying visitors.</p>
@@ -88,7 +160,7 @@
 <!-- About -->
 <section id="about" class="wrap about">
   <div class="about-photo">
-    <img src="/images/coffee-farmer.webp" alt="A coffee farmer showing a visitor which cherries are ripe">
+    <img src="/images/coffee-farmer.webp" alt="A coffee farmer showing a visitor which cherries are ripe" loading="lazy">
   </div>
   <div class="about-text">
     <h2 class="h2">Kijijini began with years of hosting guests on Airbnb.</h2>
@@ -111,19 +183,19 @@
   <div class="grid">
     <article class="card">
       <img src="/images/table-setting.webp" alt="Trainees setting a dining table" loading="lazy">
-      <div class="card-text"><h3>Free hospitality training</h3><p>Farm-stay teams and residents learn together. Sessions cover welcoming guests, preparing rooms, housekeeping, serving food and talking with guests.</p><a href="#contact">Join a free training</a></div>
+      <div class="card-text"><h3>Free hospitality training</h3><p>Farm-stay teams and residents learn together. Sessions cover welcoming guests, preparing rooms, housekeeping, serving food and talking with guests.</p><a href="/hospitality-training">About the free training</a></div>
     </article>
     <article class="card">
       <img src="/images/grant-planning.webp" alt="A farmer and an adviser reviewing a site plan" loading="lazy">
-      <div class="card-text"><h3>Grant support for farmers</h3><p>We help farmers plan a farm stay or a smaller visitor activity, prepare the budget, find a grant that fits and apply for it.</p><a href="#contact">Ask about grant support</a></div>
+      <div class="card-text"><h3>Grant support for farmers</h3><p>We help farmers plan a farm stay or a smaller visitor activity, prepare the budget, find a grant that fits and apply for it.</p><a href="/grants-for-farmers">How grant support works</a></div>
     </article>
     <article class="card">
       <img src="/images/coffee-picking.webp" alt="Two women picking ripe coffee cherries" loading="lazy">
-      <div class="card-text"><h3>Agrotourism</h3><p>Visitors pay to see the work a farm already does. That can be a guided coffee farm visit, a harvest day or a meal cooked from the farm.</p><a href="#contact">Plan a farm experience</a></div>
+      <div class="card-text"><h3>Agrotourism</h3><p>Visitors pay to see the work a farm already does. That can be a guided coffee farm visit, a harvest day or a meal cooked from the farm.</p><a href="/agrotourism">More about agrotourism</a></div>
     </article>
     <article class="card">
       <img src="/images/farm-path.webp" alt="A footpath winding through green farmland" loading="lazy">
-      <div class="card-text"><h3>Ecotourism</h3><p>Local people guide the walks. They decide what to show visitors and how visits are run.</p><a href="#partner">Partner with us</a></div>
+      <div class="card-text"><h3>Ecotourism</h3><p>Local people guide the walks. They decide what to show visitors and how visits are run.</p><a href="/agrotourism">More about ecotourism</a></div>
     </article>
   </div>
 </section>
@@ -295,13 +367,14 @@
       </div>
       <p>To hear how the pilot is going, <a style="color:var(--peach)" href="mailto:info@kijijini.africa?subject=Please%20send%20me%20pilot%20updates">ask for updates by email</a>.</p>
     </div>
-    <form id="contact-form" class="contact-form" action="mailto:info@kijijini.africa" method="post" enctype="text/plain">
-      <label class="field">Your name<input name="name" type="text" autocomplete="name" required></label>
-      <label class="field">Email or phone number<input name="reach" type="text" required></label>
+    <form id="contact-form" class="contact-form" method="post">
+      <label class="field">Your name<input name="name" type="text" autocomplete="name" maxlength="100" required></label>
+      <label class="field">Your email address<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
       <label class="field">I’m interested in<select name="topic"><option>Partnering with Kijijini Africa</option><option>Hosting a training at my farm stay</option><option>Grant support for my farm</option><option>Free hospitality training</option></select></label>
-      <label class="field">Message<textarea name="message" rows="3" required></textarea></label>
-      <button class="btn btn-green" type="submit">Send message</button>
-      <p class="fine">Next, choose how to send it: Gmail, Outlook, your email app, or copy the message.</p>
+      <label class="field">Message<textarea name="message" rows="3" maxlength="5000" required></textarea></label>
+      <div class="trap" aria-hidden="true"><label>Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn btn-green send" type="submit"><span class="send-text">Send message</span><span class="send-spin" aria-hidden="true"></span><svg class="send-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg></button>
+      <div class="send-note" role="status"></div>
     </form>
   </div>
 </section>
@@ -319,6 +392,9 @@
     </div>
     <div class="foot-links">
       <a href="#about">About</a>
+      <a href="/hospitality-training">Hospitality training</a>
+      <a href="/grants-for-farmers">Grants for farmers</a>
+      <a href="/agrotourism">Agrotourism</a>
       <a href="#pilot">Our pilot</a>
       <a href="#partner">Partner with us</a>
       <a href="/gallery">Gallery</a>
