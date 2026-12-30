@@ -6,7 +6,6 @@ A plain HTML, CSS and JavaScript site. There is nothing to install or build: Ver
 | --- | --- |
 | Homepage | `index.html` |
 | Gallery albums | `js/albums.js`, with photos in `images/gallery/<album>/` |
-| Fund page | `fund.html` |
 | Colours, fonts, layout | `css/site.css` |
 | Slides timer, tabs, forms | `js/site.js` |
 
@@ -14,14 +13,23 @@ Every change merged into `main` goes live automatically.
 
 ## How the forms work
 
-The contact form and the fund page open the visitor's own email app with a message to info@kijijini.africa filled in. The site does not take payments or store anything.
+The contact form opens the visitor's own email app with a message to info@kijijini.africa filled in. The site does not take payments or store anything.
 
 ## Still to add
 
-- Online payments, Paybill number and bank details (`fund.html`)
 - WhatsApp number (contact section of `index.html`)
-- Pilot budget, partner and training dates (pilot and partner sections of `index.html`)
+- Pilot partner and training dates (pilot section of `index.html`)
 - Date and place of the first meetup (`js/albums.js`)
+
+## Next phase: donations
+
+Everything that asks for money is hidden until payments are set up. The fund page is kept in `next-phase/`, which Vercel does not publish, and `/fund` sends visitors to the homepage.
+
+To bring donations back:
+
+1. Move `next-phase/fund.html` back to the main folder and connect the payment provider.
+2. Remove the `/fund` redirect from `vercel.json`.
+3. Restore the Donate button, giving banner, fund buttons, funder tab and funding card by undoing the commit "Hide everything that asks for money".
 
 ## Search engines
 
