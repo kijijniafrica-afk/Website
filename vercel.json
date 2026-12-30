@@ -1,0 +1,122 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "kijijini.africa"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://kijijini.africa/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/hospitality-training",
+      "has": [
+        {
+          "type": "host",
+          "value": "kijijini.africa"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://kijijini.africa/hospitality-training>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/grants-for-farmers",
+      "has": [
+        {
+          "type": "host",
+          "value": "kijijini.africa"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://kijijini.africa/grants-for-farmers>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/agrotourism",
+      "has": [
+        {
+          "type": "host",
+          "value": "kijijini.africa"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://kijijini.africa/agrotourism>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/gallery",
+      "has": [
+        {
+          "type": "host",
+          "value": "kijijini.africa"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://kijijini.africa/gallery>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=2592000"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/fund",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/about",
+      "destination": "/#about",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/#contact",
+      "permanent": true
+    }
+  ]
+}

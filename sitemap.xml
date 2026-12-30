@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://kijijini.africa/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://kijijini.africa/hospitality-training</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://kijijini.africa/grants-for-farmers</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://kijijini.africa/agrotourism</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://kijijini.africa/gallery</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://kijijini.africa/images/gallery/first-meetup/01-group.webp</image:loc></image:image>
+    <image:image><image:loc>https://kijijini.africa/images/gallery/first-meetup/02-planting.webp</image:loc></image:image>
+    <image:image><image:loc>https://kijijini.africa/images/gallery/first-meetup/03-shared-meal.webp</image:loc></image:image>
+    <image:image><image:loc>https://kijijini.africa/images/gallery/first-meetup/04-oranges.webp</image:loc></image:image>
+    <image:image><image:loc>https://kijijini.africa/images/gallery/first-meetup/05-seedling.webp</image:loc></image:image>
+    <image:image><image:loc>https://kijijini.africa/images/gallery/first-meetup/06-hat.webp</image:loc></image:image>
+    <image:image><image:loc>https://kijijini.africa/images/gallery/first-meetup/07-conversation.webp</image:loc></image:image>
+    <image:image><image:loc>https://kijijini.africa/images/gallery/first-meetup/08-table.webp</image:loc></image:image>
+    <image:image><image:loc>https://kijijini.africa/images/gallery/first-meetup/09-digging.webp</image:loc></image:image>
+  </url>
+</urlset>
